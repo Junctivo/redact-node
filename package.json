@@ -1,0 +1,57 @@
+{
+  "name": "@junctivo/redact",
+  "version": "2.0.0",
+  "description": "Structured-first (JSON/XML) request/response redaction engine: streaming path-trie redaction with deterministic HMAC tokenization, shape-preserving masking, and a Luhn-validated PAN / PII detector layer. Zero platform dependencies.",
+  "keywords": [
+    "redaction",
+    "pii",
+    "pan",
+    "privacy",
+    "json",
+    "xml",
+    "security",
+    "tokenization"
+  ],
+  "license": "Apache-2.0",
+  "author": "Junctivo",
+  "homepage": "https://github.com/Junctivo/redact-node",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Junctivo/redact-node.git"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bench": "tsx bench/index.ts",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "js-yaml": "^4.3.3",
+    "sax": "^1.6.1"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.20.8",
+    "@types/sax": "^1.2.7",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
